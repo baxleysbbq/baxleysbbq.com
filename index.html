@@ -331,7 +331,7 @@ nav.main .mobile-only{display:none}
   .order-nav .on-label{display:none}
   .order-nav button{min-height:44px;padding:6px 3px;font-size:.95rem;letter-spacing:.02em}
   .order-nav .on-cart{margin-left:0}
-  .menu-cat{scroll-margin-top:190px}
+  .menu-cat{scroll-margin-top:220px}
   .sheet{padding:0;place-items:end center}
   .sheet-card{width:100%;border-radius:22px 22px 0 0;max-height:94dvh}
   .drawer{width:min(460px,100vw)}
@@ -632,6 +632,22 @@ var PAGES=["home","menu","catering","story","contact","connect","privacy"];
 var ALIAS={"preorder":["menu","preorder"],"family-packs":["menu","family-packs"],"bulk-meats":["menu","bulk-meats"],"plates":["menu","plates"],"sides":["menu","sides"],"sandwiches":["menu","preorder"],"popup":["menu",null],"cold-packs":["menu","family-packs"],"find-us":["contact",null],"gallery":["home","gallery"],"join":["home","join"],"markets":["home","markets"]};
 var TITLES={home:"Baxley's BBQ Sandwiches — San Jose | Slow-Smoked Brisket, Stacked High",menu:"Menu, Pre-Orders & Family Packs | Baxley's BBQ San Jose",catering:"Catering | Baxley's BBQ — Bay Area Events",story:"Our Story | Baxley's BBQ",contact:"Find Us | Baxley's BBQ San Jose",connect:"Baxley's BBQ Sandwiches — San Jose",privacy:"Privacy Policy | Baxley's BBQ"};
 var nav=document.getElementById("mainNav"),burger=document.getElementById("burger");
+/* Programmatic jumps must not fight the CSS smooth scroll: a smooth
+   scrollTo(0) already in flight can win over a later scrollIntoView
+   (especially on iOS, where behavior:"instant" falls back to auto),
+   dumping the customer at the top / Sandwiches instead of the section
+   they tapped. So turn smooth off for the jump, wait for the page swap
+   and the drawer unlocking body scroll to lay out, jump once, then
+   re-assert it briefly in case late layout (fonts/images) shifted it. */
+function jumpScroll(go){
+ var root=document.documentElement,prev=root.style.scrollBehavior;
+ root.style.scrollBehavior="auto";
+ requestAnimationFrame(function(){requestAnimationFrame(function(){
+  go();
+  setTimeout(function(){go();root.style.scrollBehavior=prev;},70);
+ });});
+}
+function jumpTo(t){jumpScroll(function(){t.scrollIntoView({behavior:"auto",block:"start"});});}
 function showPage(name,anchor,hash){
  if(ALIAS[name]){anchor=anchor||ALIAS[name][1];name=ALIAS[name][0];}
  if(PAGES.indexOf(name)<0)name="home";
@@ -641,8 +657,8 @@ function showPage(name,anchor,hash){
  nav.classList.remove("open");burger.setAttribute("aria-expanded","false");
  var h="#"+(hash||anchor||name);
  if(location.hash!==h){try{history.pushState(null,"",h);}catch(e){}}
- if(anchor){var t=document.getElementById(anchor);if(t){setTimeout(function(){t.scrollIntoView({behavior:"instant",block:"start"});},30);return;}}
- window.scrollTo({top:0});
+ if(anchor){var t=document.getElementById(anchor);if(t){jumpTo(t);return;}}
+ jumpScroll(function(){window.scrollTo(0,0);});
 }
 document.addEventListener("click",function(e){
  var b=e.target.closest("[data-nav]");
@@ -830,7 +846,9 @@ function closeOverlays(){
   $("cartScrim").classList.remove("open");
   ["itemSheet","cartDrawer"].forEach(function(id){$(id).classList.remove("open");$(id).hidden=true;});
   document.body.style.overflow="";syncCartBar();
-  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  /* preventScroll: restoring focus to the cart/Add button must not scroll
+     the page back to it — that undid "+ Plates" / "+ Sides" jumps. */
+  if(lastFocus&&lastFocus.focus){try{lastFocus.focus({preventScroll:true});}catch(e){}}
 }
 function openCart(){lastFocus=document.activeElement;renderCart();showOverlay("cart");setTimeout(function(){$("cartClose").focus();},40);}
 function syncCartBar(){
@@ -928,7 +946,11 @@ function sendOrder(how){
     window.location.href="mailto:info@baxleysbbq.com?subject="+encodeURIComponent("Baxley's order — "+$("co-name").value.trim())+"&body="+encodeURIComponent(text);
   }
 }
-function shopTo(anchor){closeOverlays();showPage("menu",null,anchor);var t=$(anchor);if(t)setTimeout(function(){t.scrollIntoView({behavior:"instant",block:"start"});},40);}
+/* Pass the anchor THROUGH showPage. The old version called
+   showPage("menu",null,anchor), which scrolled to the top first and then
+   tried to scroll to the section 40ms later — the smooth scroll-to-top
+   won, so + Plates / + Sides landed at Sandwiches/top. One jump only. */
+function shopTo(anchor){closeOverlays();showPage("menu",anchor,anchor);}
 
 /* ----- wiring ----- */
 document.addEventListener("click",function(e){
