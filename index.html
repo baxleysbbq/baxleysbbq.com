@@ -252,7 +252,7 @@ nav.main .mobile-only{display:none}
 .order-jump .oj-label{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);font-size:1rem}
 .order-jump button{background:rgba(247,240,228,.12);color:var(--cream);border:1.5px solid rgba(247,240,228,.55);border-radius:999px;min-height:44px;padding:8px 16px;font-family:"Barlow Condensed",sans-serif;font-size:1.08rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .order-jump button:hover{background:var(--cream);color:var(--coffee)}
-.how-order{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 28px}
+.how-order{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0 0 28px}
 .how-order .step{border-top:3px solid var(--orange);padding-top:12px}
 .how-order .step b{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.07em;font-size:1.18rem;display:block}
 .how-order .step span{color:var(--muted);font-size:.96rem}
@@ -324,6 +324,22 @@ nav.main .mobile-only{display:none}
 .toast{display:flex;gap:14px;align-items:center}
 .toast button{background:var(--orange);color:#fff;border:0;border-radius:999px;min-height:40px;padding:7px 15px;font-weight:700;white-space:nowrap}
 .toast.show{pointer-events:auto}
+@media(max-width:960px){.how-order{grid-template-columns:1fr 1fr}}
+.pay-panel{margin-top:22px;background:var(--coffee);color:var(--cream);border-radius:16px;padding:20px}
+.pay-panel h4{color:var(--cream)}
+.pay-panel .pay-lede{color:#dcc9ae;font-size:.97rem;margin:-6px 0 14px}
+.pay-steps{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.pay-steps li{display:flex;gap:12px;align-items:flex-start;color:#e9dbc7;font-size:.97rem;line-height:1.45}
+.pay-steps .pn{flex:none;width:26px;height:26px;border-radius:999px;background:var(--orange);color:#fff;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1rem;margin-top:1px}
+.pay-steps b{color:#fff}
+.pay-panel label{color:var(--cream)}
+.pay-panel .field{margin-bottom:13px}
+.pay-panel .pay-note{color:#dcc9ae;font-size:.9rem;line-height:1.45}
+.order-status{background:#eef2e4;border:1.5px solid var(--green);border-radius:16px;padding:20px;margin-bottom:20px;color:#2f3a20}
+.order-status h4{margin:0 0 8px;font-family:"Barlow Condensed",sans-serif;font-size:1.55rem;text-transform:uppercase;letter-spacing:.05em;line-height:1.05}
+.order-status p{font-size:.98rem;margin-bottom:10px}
+.order-status ol{margin:0 0 14px;padding-left:20px;display:grid;gap:5px;font-size:.97rem}
+.order-status .status-actions{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:760px){
   nav.main .mobile-only{display:block}
   .how-order{grid-template-columns:1fr;gap:12px}
@@ -415,12 +431,13 @@ nav.main .mobile-only{display:none}
 </div>
 
 <div class="page" id="page-menu"><section><div class="wrap">
-<div class="sec-head"><span class="eyebrow">Menu &amp; pre-orders</span><h2>Menu &amp; Order</h2><p>Add as much as you need to one cart — plates, Family Packs, sandwiches, and extra sides — choose the sides that go with each dish, then send us the whole order in one message. We'll confirm availability, your final total, and how to pay. Items marked call-to-order rotate with the smoker: <a href="tel:+14084152827">408-415-2827</a> or <a href="https://wa.me/message/NNJWY4S2IVXVN1" target="_blank" rel="noopener">WhatsApp us</a>.</p></div>
+<div class="sec-head"><span class="eyebrow">Menu &amp; pre-orders</span><h2>Menu &amp; Order</h2><p>Add as much as you need to one cart — plates, Family Packs, sandwiches, and extra sides — choose the sides that go with each dish, then send us the whole order in one message. We'll confirm availability and your final total, then send you one secure Square payment link for the whole order — no card details on this site, and nothing to pay until we've confirmed. Items marked call-to-order rotate with the smoker: <a href="tel:+14084152827">408-415-2827</a> or <a href="https://wa.me/message/NNJWY4S2IVXVN1" target="_blank" rel="noopener">WhatsApp us</a>.</p></div>
 <div class="notice" style="margin-bottom:36px"><strong>🎄 Christmas Eve:</strong> kitchen pickup Dec 24, 10 a.m.–2 p.m. — order by Dec 22. Markets are on winter break until January (Stanford back Tue Jan 5, 2027; Rose Garden back in January, date TBC). Kitchen open select days. Also on <a href="https://www.doordash.com/store/baxleys-bbq-sandwiches-san-jose-35906519/" target="_blank" rel="noopener">DoorDash</a>.</div>
 <div class="how-order" aria-label="How ordering works">
 <div class="step"><b><span class="n">1</span>Add your mains</b><span>Plates, combos, Family Packs, sandwiches — mix and match in one cart.</span></div>
 <div class="step"><b><span class="n">2</span>Choose your sides</b><span>Every plate and pack asks for its sides, and you can add extras by the regular or large.</span></div>
-<div class="step"><b><span class="n">3</span>Send one order</b><span>WhatsApp or email it to us with your pickup day. No payment here — we confirm and send how to pay.</span></div>
+<div class="step"><b><span class="n">3</span>Send one order</b><span>WhatsApp or email it to us with your pickup day. We confirm availability and the final total, including tax.</span></div>
+<div class="step"><b><span class="n">4</span>Pay by Square link</b><span>We send one secure Square payment link for the whole order to your mobile or email. Pay online by card — that's it.</span></div>
 </div>
 <nav class="order-nav" id="orderNav" aria-label="Menu categories">
 <span class="on-label">Order</span>
@@ -576,6 +593,7 @@ nav.main .mobile-only{display:none}
     <button class="icon-close" id="cartClose" aria-label="Close cart">✕</button>
   </div>
   <div class="drawer-body" id="cartBody">
+    <div class="order-status" id="orderStatus" hidden></div>
     <div id="cartLines"></div>
     <div class="keep-shopping">
       <h4>Keep building your order</h4>
@@ -614,6 +632,27 @@ nav.main .mobile-only{display:none}
       <div class="field" style="margin-bottom:4px">
         <label for="co-notes">Order notes</label>
         <textarea id="co-notes" style="min-height:80px" placeholder="Allergies, sauce on the side, anything else…"></textarea>
+      </div>
+      <div class="pay-panel">
+        <h4>Payment — Square link</h4>
+        <p class="pay-lede">Nothing to pay yet, and no card details here.</p>
+        <ol class="pay-steps">
+          <li><span class="pn">1</span><span><b>Send this order</b> on WhatsApp or by email.</span></li>
+          <li><span class="pn">2</span><span><b>We confirm</b> availability, your pickup time, and the final total including tax.</span></li>
+          <li><span class="pn">3</span><span><b>We send one secure Square payment link</b> for the whole order — you pay online by card.</span></li>
+        </ol>
+        <div class="field">
+          <label for="co-payvia">Send my Square link by</label>
+          <select id="co-payvia">
+            <option value="mobile">WhatsApp / text to my mobile</option>
+            <option value="email">Email</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:6px">
+          <label for="co-email">Email <span style="color:#dcc9ae;font-weight:500">(needed only for an email link)</span></label>
+          <input id="co-email" type="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <p class="pay-note">Your card details go only to Square — never through this site, WhatsApp, or email.</p>
       </div>
     </div>
   </div>
@@ -674,13 +713,15 @@ document.getElementById("cateringForm").addEventListener("submit",function(e){
  e.preventDefault();
  var v=function(id){return document.getElementById(id).value.trim();};
  var lines=["Name: "+v("cf-name"),"Event date: "+v("cf-date"),"Location: "+v("cf-location"),"Guest count: "+v("cf-guests"),"",v("cf-comments")];
- window.location.href="mailto:info@baxleysbbq.com?subject="+encodeURIComponent("Catering inquiry")+"&body="+encodeURIComponent(lines.join("\n"));
+ window.location.assign("mailto:info@baxleysbbq.com?subject="+encodeURIComponent("Catering inquiry")+"&body="+encodeURIComponent(lines.join("\n")));
 });
 
 /* ===== Multi-item cart =====
    Single-item Square payment links cannot be combined, so the cart builds
    one complete order and sends it to Baxley's on WhatsApp or email for
-   confirmation and a payment link. The old per-item Square link stays
+   confirmation; Baxley's then sends one Square payment link for the
+   whole order to the mobile or email the customer chose (a static page
+   cannot issue Square links itself). The old per-item Square link stays
    available in each item's options for anyone ordering just that item. */
 var PLATE_SIDES=["Mac and Cheese","Garlic Rice","Brisket Beans","Kale Slaw","Roasted Brussels Sprouts"];
 var PINT_SIDES=["Mac & Cheese (pint)","Kaleslaw (pint)","Rice (pint — day's style)","Brisket Beans (pint)"];
@@ -885,6 +926,7 @@ function lineOptionLines(l){
   return out;
 }
 function renderCart(){
+  $("orderStatus").hidden=true;
   var n=cartCount();
   $("cartSubtitle").textContent=n?(n+(n===1?" item":" items")+" · one pickup, one order"):"Nothing in here yet";
   $("checkoutFields").style.display=cart.length?"":"none";
@@ -908,7 +950,7 @@ function renderCart(){
       +(hasFamily()?'<p class="cart-fine"><strong>Family Packs need 48 hours\' notice</strong> — for Christmas Eve pickup, please order by Dec 22.</p>':"")
       +'<button class="btn orange" id="sendWhatsApp">Send Order on WhatsApp</button>'
       +'<div class="foot-alt"><button class="btn ghost small" id="sendEmail">Email This Order</button><a class="btn ghost small" href="tel:+14084152827">Call 408-415-2827</a></div>'
-      +'<p class="cart-fine">No payment here — we confirm availability, final total &amp; how to pay. <a href="tel:+14084152827">408-415-2827</a>.</p>';
+      +'<p class="cart-fine"><strong>Nothing to pay yet.</strong> Once we confirm availability and your final total, we send one secure Square payment link for the whole order. Questions? <a href="tel:+14084152827">408-415-2827</a>.</p>';
     $("sendWhatsApp").addEventListener("click",function(){sendOrder("whatsapp");});
     $("sendEmail").addEventListener("click",function(){sendOrder("email");});
   }
@@ -926,12 +968,41 @@ function orderText(){
   if($("co-when").value.trim())lines.push("Preferred day/time: "+$("co-when").value.trim());
   lines.push("Name: "+$("co-name").value.trim(),"Mobile: "+$("co-phone").value.trim());
   if($("co-notes").value.trim())lines.push("Notes: "+$("co-notes").value.trim());
-  lines.push("","Please confirm availability, the final total, and how to pay. Thank you!");
+  lines.push("Square payment link: "+payViaText());
+  lines.push("","Please confirm availability, my pickup time, and the final total including tax — then send me the Square payment link for the whole order. Thank you!");
   return lines.join("\n");
+}
+function payViaText(){
+  return $("co-payvia").value==="email"
+    ? "by email to "+$("co-email").value.trim()
+    : "by WhatsApp/text to "+$("co-phone").value.trim();
+}
+var lastOrderText="";
+function showOrderStatus(how){
+  var box=$("orderStatus"),wa=how==="whatsapp";
+  box.innerHTML="<h4>Almost done — press Send</h4>"
+    +"<p>Your order is filled in "+(wa?"in WhatsApp":"in your email app")+". <strong>Press Send there</strong> so we receive it — this page can't send it for you.</p>"
+    +"<p><strong>What happens next</strong></p><ol>"
+    +"<li>We confirm availability, your pickup time, and the final total including tax.</li>"
+    +"<li>We send one secure Square payment link for the whole order "+esc(payViaText())+".</li>"
+    +"<li>You pay online by card through Square. Nothing is charged before that.</li></ol>"
+    +'<p style="font-size:.93rem">Didn\'t open, or need us sooner? Copy the order and send it your way, or call <a href="tel:+14084152827">408-415-2827</a>.</p>'
+    +'<div class="status-actions"><button class="btn small" id="copyOrder" type="button">Copy Order</button><button class="btn small ghost" id="editOrder" type="button">Edit Order</button></div>';
+  box.hidden=false;
+  $("cartBody").scrollTop=0;
+  $("editOrder").addEventListener("click",function(){box.hidden=true;});
+  $("copyOrder").addEventListener("click",function(){
+    var btn=this,done=function(ok){btn.textContent=ok?"Copied \u2713":"Copy failed — call us";};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastOrderText).then(function(){done(true);},function(){done(false);});}
+    else{var t=document.createElement("textarea");t.value=lastOrderText;document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}t.remove();done(ok);}
+  });
 }
 function sendOrder(how){
   var required=[["co-pickup","a pickup option"],["co-name","your name"],["co-phone","your mobile number"]];
   var missing=required.filter(function(f){return !$(f[0]).value.trim();});
+  var email=$("co-email").value.trim();
+  if($("co-payvia").value==="email"&&!/^\S+@\S+\.\S+$/.test(email))missing.push(["co-email","a valid email for your Square link"]);
+  else if(email&&!/^\S+@\S+\.\S+$/.test(email))missing.push(["co-email","a valid email (or clear that field)"]);
   if(missing.length){
     var err=$("cartError");
     err.textContent="Before you send it, please add "+missing.map(function(f){return f[1];}).join(", ")+".";
@@ -939,11 +1010,12 @@ function sendOrder(how){
     var el=$(missing[0][0]);el.focus();el.scrollIntoView({block:"center"});
     return;
   }
-  var text=orderText();
+  var text=orderText();lastOrderText=text;
+  showOrderStatus(how);
   if(how==="whatsapp"){
     window.open("https://wa.me/14084152827?text="+encodeURIComponent(text),"_blank","noopener");
   }else if(how==="email"){
-    window.location.href="mailto:info@baxleysbbq.com?subject="+encodeURIComponent("Baxley's order — "+$("co-name").value.trim())+"&body="+encodeURIComponent(text);
+    window.location.assign("mailto:info@baxleysbbq.com?subject="+encodeURIComponent("Baxley's order — "+$("co-name").value.trim())+"&body="+encodeURIComponent(text));
   }
 }
 /* Pass the anchor THROUGH showPage. The old version called
